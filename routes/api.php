@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\EcoleReferenceController;
+use App\Http\Controllers\Api\SatisfactionReferenceController;
 use App\Http\Controllers\Api\StockSyncController;
 use App\Http\Controllers\Api\TicketController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,9 @@ Route::name('api.')->prefix('v1')->middleware(['throttle:60,1', 'sync.token:tick
     // Écoles de l'application : bande « Ils nous font confiance » de l'accueil.
     Route::post('/references/ecoles', [EcoleReferenceController::class, 'sync'])->name('references.ecoles');
     Route::post('/references/ecoles/{ref}/logo', [EcoleReferenceController::class, 'logo'])->name('references.ecoles.logo');
+    // Avis de satisfaction de l'application : témoignages (avec l'accord de l'auteur) et rapport chiffré de la page Témoignages.
+    Route::post('/references/temoignages', [SatisfactionReferenceController::class, 'temoignage'])->name('references.temoignages');
+    Route::post('/references/satisfaction', [SatisfactionReferenceController::class, 'rapport'])->name('references.satisfaction');
     Route::get('/tickets/options', [TicketController::class, 'options'])->name('tickets.options');
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
     Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');

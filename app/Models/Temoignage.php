@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 #[Fillable([
     'author_name', 'author_title', 'organization', 'photo_media_id', 'rating', 'content', 'video_path', 'video_poster_path',
-    'video_duration', 'video_status', 'video_error', 'video_url', 'source', 'contact', 'client_id', 'consent_at',
+    'video_duration', 'video_status', 'video_error', 'video_url', 'source', 'external_app', 'external_ref', 'contact', 'client_id', 'consent_at',
     'sort_order', 'is_published', 'is_featured',
 ])]
 class Temoignage extends Model

@@ -21,6 +21,7 @@ class TemoignageController extends Controller
         return view('site.temoignages.index', [
             'videos' => $temoignages->filter->isVideo()->values(),
             'ecrits' => $temoignages->reject->isVideo()->filter(fn ($t) => filled($t->content))->values(),
+            'rapports' => \App\Models\RapportSatisfaction::orderBy('application')->get(),
             'seo' => Seo::make('Témoignages de nos clients', 'Ils ont choisi Computer Service Barry : témoignages en vidéo et par écrit de nos clients, écoles, commerces et entreprises.'),
         ]);
     }
