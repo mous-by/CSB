@@ -57,6 +57,14 @@ class Ticket extends Model
         return $this->client?->organization ?? $this->reporter_org;
     }
 
+    /** Demandeur et son établissement : « Awa Traoré (École Les Étoiles) ». */
+    public function requesterLabel(): string
+    {
+        $org = trim((string) $this->requesterOrganization());
+
+        return $this->requesterName().($org !== '' ? " ({$org})" : '');
+    }
+
     public function requesterEmail(): ?string
     {
         return $this->client?->email ?? $this->reporter_email;

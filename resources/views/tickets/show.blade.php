@@ -33,6 +33,7 @@
                         <span class="badge {{ $ticket->priority->badge() }}">{{ $ticket->priority->label() }}</span>
                         @if ($ticket->device)<span class="badge bg-light text-dark"><i class='bx bx-devices me-1'></i>{{ $ticket->device }}</span>@endif
                         @if ($ticket->isExternal())<span class="badge bg-info-subtle text-dark"><i class='bx bx-plug me-1'></i>Via {{ $ticket->source_app }}</span>@endif
+                        @if ($ticket->requesterOrganization())<span class="badge bg-warning-subtle text-dark"><i class='bx bx-building me-1'></i>{{ $ticket->requesterOrganization() }}</span>@endif
                     </div>
                     <div class="ticket-thread-admin">
                         @foreach ($ticket->messages as $message)
@@ -40,7 +41,7 @@
                                 <div class="d-flex justify-content-between flex-wrap gap-2 small mb-1">
                                     <strong>
                                         @if ($message->fromClient())
-                                            <i class='bx bx-user me-1'></i>{{ $message->client?->name ?? $ticket->requesterName() }}
+                                            <i class='bx bx-user me-1'></i>{{ $message->client?->name ?? $ticket->requesterName() }}@if ($ticket->requesterOrganization())<span class="fw-normal text-muted"> · {{ $ticket->requesterOrganization() }}</span>@endif
                                         @else
                                             <i class='bx bx-headphone me-1'></i>{{ $message->author?->displayName() ?? 'Équipe' }}
                                             @if ($message->is_internal)<span class="badge bg-warning text-dark ms-1">Note interne</span>@endif

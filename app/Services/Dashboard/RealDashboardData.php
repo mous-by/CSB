@@ -266,7 +266,7 @@ class RealDashboardData
             'title' => 'DERNIERS TICKETS', 'icon' => 'bx bx-list-ul',
             'columns' => ['Numéro', 'Sujet', 'Demandeur', 'Statut', 'Dernière activité'],
             'rows' => $tickets()->latest('last_activity_at')->limit(10)->get()->map(fn (Ticket $t) => [
-                $t->number, $t->subject, $t->requesterName(),
+                $t->number, $t->subject, $t->requesterLabel(),
                 ['badge' => $t->status->teamLabel(), 'class' => $t->awaiting_team && $t->status->isOpen() ? 'bg-danger-subtle' : 'bg-secondary-subtle'],
                 $t->last_activity_at?->format('d/m/Y H:i') ?? '',
             ])->all(),

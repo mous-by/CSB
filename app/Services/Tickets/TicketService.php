@@ -129,7 +129,7 @@ class TicketService
     /** Nouveau ticket : e-mail, WhatsApp et notification push à l'équipe. */
     private function announce(Ticket $ticket): void
     {
-        $from = $ticket->requesterName().($ticket->isExternal() ? " ({$ticket->source_app})" : '');
+        $from = $ticket->requesterLabel().($ticket->isExternal() ? " via {$ticket->source_app}" : '');
         $this->notifyTeam($ticket, 'Nouveau ticket');
         app(WhatsAppNotifier::class)->alert('tickets', "Nouveau ticket {$ticket->number} de {$from} : {$ticket->subject} (urgence : {$ticket->priority->label()})");
         $this->push($ticket, "Nouveau ticket {$ticket->number}");
@@ -137,7 +137,7 @@ class TicketService
 
     private function push(Ticket $ticket, string $title): void
     {
-        $from = $ticket->requesterName().($ticket->isExternal() ? " · {$ticket->source_app}" : '');
+        $from = $ticket->requesterLabel().($ticket->isExternal() ? " · {$ticket->source_app}" : '');
         app(PushNotifier::class)->notifyTeam('tickets.view', $title, "{$ticket->subject}\n{$from} · urgence {$ticket->priority->label()}", route('tickets.show', $ticket), $ticket->number, fn (User $member) => $ticket->isVisibleTo($member));
     }
 
